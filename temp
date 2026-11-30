@@ -1,0 +1,206 @@
+
+.skyrim-quest-log-window .window-content {
+  padding: 0px;
+  overflow: hidden;
+  background: #151411;
+  color: #d8cfb5;
+}
+
+.skyrim-banner {
+  text-align: center;
+  padding: 20px 20px 10px;
+  border-bottom: 1px solid #6d5d3b;
+  background: linear-gradient(#27251f, #1b1a16);
+}
+.skyrim-kicker {
+  font:
+    10px/1.5 "Palatino Linotype",
+    serif;
+  letter-spacing: 4px;
+  color: #a99a70;
+}
+.skyrim-banner h1 {
+  margin: 3px 0 0;
+  font-size: 28px;
+  letter-spacing: 7px;
+  font-weight: normal;
+  color: #e1d5b6;
+}
+.skyrim-rule {
+  margin: 8px auto 0;
+  max-width: 260px;
+  border-top: 1px solid #74633c;
+  color: #c5a65a;
+  height: 8px;
+}
+.skyrim-rule span {
+  position: relative;
+  top: -12px;
+  padding: 0 10px;
+  background: #222019;
+}
+.skyrim-body {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  flex: 1;
+  min-height: 0;
+}
+
+.skyrim-section-title {
+  color: #bba56b;
+  letter-spacing: 3px;
+  font-size: 11px;
+  padding: 0 8px 12px;
+  border-bottom: 1px solid #4d422b;
+}
+.skyrim-group-title {
+  margin: 15px 8px 5px;
+  color: #8e856f;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.skyrim-quest-row:hover {
+  background: rgba(194, 164, 91, 0.09);
+  color: #fff1c7;
+}
+.skyrim-quest-row.selected {
+  background: linear-gradient(90deg, rgba(175, 143, 65, 0.24), transparent);
+  border-left-color: #c4a45d;
+  color: #f0dfb7;
+}
+.skyrim-star {
+  color: #d6b65e;
+  font-size: 12px;
+}
+.skyrim-dot {
+  color: #756b54;
+  font-size: 9px;
+}
+.skyrim-empty {
+  padding: 4px 10px;
+  color: #625d50;
+  font-size: 12px;
+  font-style: italic;
+}
+.skyrim-button {
+  border: 1px solid #6c5a36;
+  color: #d6c59d;
+  background: linear-gradient(#302c22, #201e18);
+  padding: 7px 10px;
+  cursor: pointer;
+  font:
+    12px Georgia,
+    serif;
+}
+.skyrim-button:hover {
+  background: #443a25;
+  color: #fff0c8;
+}
+.skyrim-button.danger {
+  color: #c88e7e;
+  border-color: #704238;
+}
+.skyrim-button.add-quest {
+  margin: 18px 4px 0;
+  width: calc(100% - 8px);
+}
+.skyrim-quest-category {
+  color: #b6a16b;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+.skyrim-separator {
+  height: 1px;
+  background: linear-gradient(90deg, #8a7040, transparent);
+  margin: 18px 0;
+}
+
+.skyrim-objective {
+  display: flex;
+  align-content: center;
+}
+
+.skyrim-hidden-checkbox {
+  opacity: 0;
+  position: absolute;
+}
+
+img.skyrim-objective {
+  content:url("../Assets/Objective.png");
+}
+:checked + img.skyrim-objective {
+  content:url("../Assets/Objective Complete.png");
+}
+.objective-mark {
+  color: #b69c59;
+  min-width: 13px;
+}
+.skyrim-reward {
+  font-size: 13px;
+  color: #d8c69a;
+}
+.skyrim-gm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 25px;
+  padding-top: 14px;
+  border-top: 1px solid #4d422b;
+}
+.skyrim-no-selection {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #8d836a;
+}
+.skyrim-rune {
+  font-size: 50px;
+  color: #79663c;
+}
+.skyrim-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 13px;
+  border-top: 1px solid #51452d;
+  color: #6f6858;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.skyrim-quest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.skyrim-quest-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skyrim-quest-form label {
+  color: #b9a879;
+  font-size: 12px;
+}
+.skyrim-quest-form input,
+.skyrim-quest-form textarea,
+.skyrim-quest-form select {
+  background: #171612;
+  color: #e2d7bd;
+  border: 1px solid #5c4d32;
+  padding: 6px;
+}
+.skyrim-form-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #d1c4a5 !important;
+}
+.skyrim-select-category {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}

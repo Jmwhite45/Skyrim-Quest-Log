@@ -1,0 +1,40 @@
+{
+  "id": "skyrim-quest-log",
+  "title": "Skyrim Quest Log",
+  "description": "<p>A Skyrim style quest journal and objective tracker for Foundry Virtual Tabletop.</p>",
+  "version": "0.1.0",
+  "socket": true,
+  "authors": [
+    {
+      "name": "TheRedMage",
+      "flags": {}
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/models.js",
+    "scripts/skyrim-quest-log.js",
+    "scripts/settings.js"
+  ],
+  "styles": [
+    {
+      "src": "styles/skyrim-quest-log.css"
+    }
+  ],
+  "url": "https://github.com/Jmwhite45/Skyrim-Quest-Log",
+  "manifest": "https://example.invalid/skyrim-quest-log/module.json",
+  "download": "https://example.invalid/skyrim-quest-log.zip",
+  "relationships": {
+    "requires": [
+      {
+        "id": "socketlib",
+        "type": "module",
+        "compatibility": {}
+      }
+    ]
+  },
+  "flags": {}
+}

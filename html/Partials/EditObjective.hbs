@@ -1,0 +1,6 @@
+<tr class="skyrim-edit-objective {{#if this.completed}}done{{/if}}" data-objid="{{this.id}}">
+  <td style="width: 4%; padding: 0px 8px"><input data-objid="{{this.id}}" type="image" src="{{#if this.completed}}modules/skyrim-quest-log/Assets/Objective Complete.png{{else}}modules/skyrim-quest-log/Assets/Objective.png{{/if}}" data-value="{{this.completed}}" data-action="toggleObjectiveCompletion" style="height:27px"></td>
+  <td style="width: 88%; padding: 4px 3px;"><input type="text" value="{{this.text}}"></td>
+  <td style="width: 4%; padding: 4px 3px;"><button type="button" data-action="toggleObjectiveVisibility" data-objid="{{this.id}}" data-value="{{this.visible}}">{{#if this.visible}}<i class="fas fa-eye"></i>{{else}}<i class="fas fa-eye-slash"></i>{{/if}}</button></td>
+  <td style="width: 4%; padding: 4px 3px;"><button type="button" data-action="deleteObjective" data-objid="{{this.id}}"><i class="fas fa-trash"></i></button></td>
+</tr>

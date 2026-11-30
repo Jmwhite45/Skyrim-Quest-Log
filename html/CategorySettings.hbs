@@ -1,0 +1,57 @@
+<div class="skyrim-category-settings">
+  <h2 style="display: flex; justify-content: center; width:95%">
+    <img src="modules/skyrim-quest-log/Assets/Banners/MainQuest_left.webp" style="height:35px;">
+    CATEGORY SETTINGS
+    <img src="modules/skyrim-quest-log/Assets/Banners/SideQuest_right.webp" style="height:35px;">
+  </h2>
+  <div class="skyrim-subtitle" style="text-align: center">
+    Create new quest categories and set their banners
+  </div>
+  <br>
+  <table class="skyrim-category-list">
+    <thead style="display:block;">
+      <tr>
+        <th class="skyrim-category-table-1">Category Name</th>
+        <th class="skyrim-category-table-2">Link</th>
+        <th class="skyrim-category-table-3">Left Banner</th>
+        <th class="skyrim-category-table-4">Right Banner</th>
+        <th class="skyrim-category-table-5">Example</th>
+        <th class="skyrim-category-table-6">Delete</th>
+      </tr>
+    </thead>
+    <tbody style="display: block; overflow-y:auto; height: 388px;">
+    {{#each categories}}
+      <tr class="skyrim-category-row" data-catid="{{this.id}}">
+        <td class="skyrim-category-table-1"><input type="text" value="{{this.name}}" name="category-name"></td>
+        <td class="skyrim-category-table-2"><input type="checkbox" name="category-link-{{this.id}}" {{#if this.linkBanners}}checked{{/if}}></td>
+        <td class="skyrim-category-table-3">
+        <select name="banner-left" data-for="{{this.id}}_left">
+          {{selectOptions @root.bannersLeft selected=this.bannerLeft inverted=true}}
+        </select>
+        </td>
+        <td class="skyrim-category-table-4">
+        <select name="banner-right" data-for="{{this.id}}_right">
+            {{selectOptions @root.bannersRight selected=this.bannerRight inverted=true}}
+          </select>
+        </td>
+        <td style="display:flex; justify-content: center; align-items: center;">
+            <img name="{{this.id}}_left" src="{{this.bannerLeft}}" class="skyrim-category-row" style="max-height: 40px; margin-right: 5px;">
+            <img name="{{this.id}}_right" src="{{this.bannerRight}}" class="skyrim-category-row" style="max-height: 40px;margin-left: 5px;">
+        </td>
+        <td class="skyrim-category-table-6">
+          <button type="button" data-action="deleteCategory" data-catid="{{this.id}}"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    {{/each}}
+    </tbody>
+    <tfoot style="display:block;">
+        <tr>
+            <td colspan="5" style="justify-content:left">
+                <input type="button" value="Add Category" data-action="addCategory">
+            </td>
+            <td colspan="1" style="position: fixed; right: 16px;">
+                <input type="button" value="Save" data-action="saveCategories">
+            </td>
+        </tr>
+    </tfoot>
+  </table>

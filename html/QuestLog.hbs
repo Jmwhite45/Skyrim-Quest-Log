@@ -1,0 +1,138 @@
+<div class="skyrim-quest-app">
+  <div
+    style="background-image: url('modules/skyrim-quest-log/Assets/QuestLog.png'); width: 1080px; height: 618px; background-size: contain;">
+    <h2 style="font-family: Futura Condensed; text-align:center; padding-top: 8px; font-weight:normal;">
+      
+        {{temp}}
+        
+      </h2>
+
+    <nav class="skyrim-sidebar">
+      {{#each primaryQuests}}
+        {{#if isDisplayed}}
+        <div class="{{#unless this.visible}}skyrim-hidden{{/unless}} skyrim-quest-row" data-action="selectQuest" data-id="{{this.id}}">
+          <span style="font-family: 'Futura Condensed'; font-weight: bold; font-size: 16px; display: flex;">
+            {{#unless this.visible}}<img src="icons/svg/blind.svg" style="width:15px; opacity:.75;     align-self: center;"> {{/unless}}
+            <i class="fa-solid fa-star" style="width:15px; color: rgba(255, 208, 0, 0.842); margin-right: 5px;     align-self: center;"></i>
+            {{this.title}}
+            {{#if this.isActive}}<img src="modules/skyrim-quest-log/Assets/Arrows Selected.png" style="width:12px; height:12px;     align-self: center;">{{/if}}
+          </span><br>
+        </div>
+        {{/if}}
+      {{/each}}
+      {{#each quests}}
+        {{#if isDisplayed}}
+        <div class="{{#unless this.visible}}skyrim-hidden{{/unless}} skyrim-quest-row" data-action="selectQuest" data-id="{{this.id}}">
+          <span style="font-family: 'Futura Condensed'; font-weight: bold; font-size: 16px; display: flex;">
+            {{#unless this.visible}}<img src="icons/svg/blind.svg" style="width:15px; opacity:.75;     align-self: center;"> {{/unless}}
+            {{this.title}}
+            {{#if this.isActive}}<img src="modules/skyrim-quest-log/Assets/Arrows Selected.png" style="width:12px; height:12px;     align-self: center;">{{/if}}
+          </span><br>
+        </div>
+        {{/if}}
+      {{/each}}
+      <div class="skyrim-quest-seperator"></div>
+      {{#each completedQuests}}
+        {{#if isDisplayed}}
+        <div class="skyrim-quest-row skyrim-completed" data-action="selectQuest" data-id="{{this.id}}">
+          <span style="font-family: 'Futura Condensed'; font-weight: bold; font-size: 16px;">{{#unless this.visible}}<img src="icons/svg/blind.svg" style="width:15px; verticle-align:middle; display: inline;opacity:.75;"> {{/unless}}{{this.title}}</span><br>
+        </div>
+        {{/if}}
+      {{/each}}
+      <div class="skyrim-quest-seperator"></div>
+      {{#each failedQuests}}
+        {{#if isDisplayed}}
+        <div class="skyrim-quest-row skyrim-failed" data-action="selectQuest" data-id="{{this.id}}">
+          <span style="font-family: 'Futura Condensed'; font-weight: bold; font-size: 16px;">{{#unless this.visible}}<img src="icons/svg/blind.svg" style="width:15px; verticle-align:middle; display: inline;opacity:.75;"> {{/unless}}{{this.title}}</span><br>
+        </div>
+        {{/if}}
+      {{/each}}
+
+    </nav>
+    <img src="modules/skyrim-quest-log/Assets/Verttical L.png" style="display: inline; height: 84%; margin-top:7px; position:fixed">
+    
+    <main class="skyrim-detail" data-questid="{{selected.id}}" {{#if isEditable}}hidden{{/if}}>
+      <h2 style="display: flex; justify-content: center; width:95%">
+        <img src="{{Banner.left}}" style="height:35px;">
+        {{selected.title}}
+        <img src="{{Banner.right}}" style="height:35px;">
+      </h2>
+
+      <div class="skyrim-subtitle">
+        <div>{{selected.giver}}</div>
+        <div style="text-align:right">{{selected.location}}</div>
+      </div>
+      <br>
+      <div class="skyrim-description">{{selected.description}}</div>
+      <h3 style="display: flex; justify-content: center; align-items: center; font-size: 20px; ">
+        <img src="modules/skyrim-quest-log/Assets/Objectives_Left.png" style="height: 20px;margin: 0px 7px;">
+        OBJECTIVES
+        <img src="modules/skyrim-quest-log/Assets/Objectives_Right.png" style="height: 20px;margin: 0px 7px;">
+      </h3>
+      <ul class="skyrim-objectives">
+        {{#each selected.objectives}}
+          {{#if (or this.visible ../isGM)}}
+            <li class="{{#if this.completed}}done{{/if}}">
+              <input type="image" src="{{#if this.completed}}modules/skyrim-quest-log/Assets/Objective Complete.png{{else}}modules/skyrim-quest-log/Assets/Objective.png{{/if}}" data-objid="{{this.id}}" data-action="toggleObjectiveCompletion" style="height:27px">
+              <span {{#unless this.visible}}class="skyrim-hidden"{{/unless}}> {{this.text}}
+              {{#unless this.visible}}<i class="fas fa-eye-slash fa-xs"></i>{{/unless}}</span>
+            </li>
+          {{/if}}
+        {{/each}}
+        {{#unless selected.objectives}}<li class="skyrim-muted">No objectives recorded.</li>{{/unless}}
+      </ul>
+    </main>
+    
+    <edit id="skyrim-edit" class="skyrim-detail" data-questid="{{selected.id}}" {{#unless isEditable}}hidden{{/unless}}>
+      <h2 style="display: flex; justify-content: center; width:95%">
+        <img src="{{Banner.left}}" style="height:35px;">
+        <input type="text" value="{{selected.title}}" id="skyrim-edit-title">
+        <img src="{{Banner.right}}" style="height:35px;">
+      </h2>
+
+      <div class="skyrim-subtitle">
+        <div><input type="text" value="{{selected.giver}}" id="skyrim-edit-giver"></div>
+        <div style="text-align:center; width: 33%; display: flex">
+          <select id="skyrim-edit-category" style="margin: 0px 5px;">
+            {{selectOptions categories selected=selected.category}}
+          </select>
+          <select id="skyrim-edit-status" style="margin: 0px 5px;">
+            {{selectOptions questStatuses selected=selected.status}}
+          </select>
+        </div>
+        <div style="text-align:right"><input type="text" value="{{selected.location}}" id="skyrim-edit-location"></div>
+      </div>
+      <br>
+      <textarea type="text" style="height: 100px; width: 100%; margin-top: 10px;" id="skyrim-edit-description">{{selected.description}}</textarea>
+      <h3 style="display: flex; justify-content: center; align-items: center; font-size: 20px;margin-top: 10px; margin-bottom: 0px;">
+        <img src="modules/skyrim-quest-log/Assets/Objectives_Left.png" style="height: 20px;margin: 0px 7px;">
+        OBJECTIVES
+        <img src="modules/skyrim-quest-log/Assets/Objectives_Right.png" style="height: 20px;margin: 0px 7px;">
+      </h3>
+      <div >
+        <table class="skyrim-objectives" style="width:100%; border-collapse: collapse;">
+          <thead style="background-color: transparent;border-color:transparent">
+            <tr >
+              <td style="text-align: right; padding: 0px 10px;" colspan="3"><div data-action="addObjective"><i class="fa-regular fa-square-plus"></i> Add Objective</div></td>
+            </tr>
+          </thead>
+          <tbody style="overflow-y: auto; max-height: 210px; height: 210px; display: block;">
+          {{#each selected.objectives}}
+          {{> skyrim-edit-objective-tblRow}}
+          {{/each}}
+          {{#unless selected.objectives}}<tr class="skyrim-muted"><td colspan="2">No objectives recorded.</td></tr>{{/unless}}
+        </tbody>  
+        </table>
+      </div>
+      <div>
+        <input id="skyrim-edit-visibility" type="image" src="{{#if selected.visible}}icons/svg/eye.svg{{else}}icons/svg/blind.svg{{/if}}" data-value="{{selected.visible}}" data-action="toggleVisibility" style=" position: absolute; bottom: 10px; left: 0px; height: 48px; width: 48px">
+        <input id="skyrim-edit-primary" type="image" src="{{#if selected.primary}}modules/skyrim-quest-log/Assets/SVGs/star-solid-full.png{{else}}modules/skyrim-quest-log/Assets/SVGs/star-regular-full.png{{/if}}" data-value="{{selected.primary}}" data-action="togglePrimary" style=" position: absolute; bottom: 10px; left: 50px; height: 48px; width: 48px;color: rgba(255, 208, 0, 0.842);">
+
+
+        <input type="button" value="Undo" data-action="closeQuest" style=" position: absolute; bottom: 10px; right: 200px; height: 48px; width: 80px">
+        <input type="button" value="Delete" data-action="deleteQuest" style=" position: absolute; bottom: 10px; right: 115px; height: 48px; width: 80px">
+        <input type="button" value="Save" data-action="saveQuest" style=" position: absolute; bottom: 10px; right: 30px; height: 48px; width: 80px">
+      </div>
+    </edit>
+  </div>
+</div>
