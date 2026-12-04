@@ -52,3 +52,17 @@ export class category{
         this.linkBanners = data.linkBanners ?? true;
     }
 }
+
+export function migrateSettings() {
+    let oldQuests = game.settings.get(MODULE_ID, "quests");
+    let oldBanners = game.settings.get(MODULE_ID, "Banners");
+    let oldCategories = game.settings.get(MODULE_ID, "questCats");
+
+    let newQuests = oldQuests?.map(q => new quest(q)) ?? [];
+    let newBanners = oldBanners?.map(b => new banner(b)) ?? [];
+    let newCategories = oldCategories?.map(c => new category(c)) ?? [];
+
+    game.settings.set(MODULE_ID, "quests", newQuests);
+    game.settings.set(MODULE_ID, "Banners", newBanners);
+    game.settings.set(MODULE_ID, "questCats", newCategories);
+}

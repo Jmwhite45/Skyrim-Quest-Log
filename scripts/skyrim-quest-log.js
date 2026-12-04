@@ -1,7 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-import { quest, questStatuses, objective } from "./models.js";
+import { quest, questStatuses, objective, migrateSettings } from "./models.js";
 import { registerSettings, SkyrimCategorySettings } from "./settings.js";
 import { bannerDefaults, CategoryDefaults, defaultQuests } from "./defaults.js";
 import { BANNERPATH, MODULE_ID, MODULE_VERSION } from "./models.js";
@@ -9,7 +9,7 @@ import { BANNERPATH, MODULE_ID, MODULE_VERSION } from "./models.js";
 let socket;
 
 
-class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2) {
+export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "skyrim-quest-journal",
     title: "Quest Journal",
@@ -304,7 +304,7 @@ Hooks.once("ready", () => {
     root.find(".directory-footer").first().append(button);
   });
 
-  new SkyrimQuestJournal().render(true)
+  //new SkyrimQuestJournal().render(true)
   //new SkyrimCategorySettings().render(true)
 });
 

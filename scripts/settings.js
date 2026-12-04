@@ -2,6 +2,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 import { category, banner, quest, objective } from "./models.js";
 import { BANNERPATH, MODULE_ID } from "./models.js";
+import { SkyrimQuestJournal } from "./skyrim-quest-log.js";
 
 export async function registerSettings() {
   game.settings.register(MODULE_ID, "quests", {
