@@ -25,8 +25,9 @@
     }
   ],
   "url": "https://github.com/Jmwhite45/Skyrim-Quest-Log",
-  "manifest": "https://example.invalid/skyrim-quest-log/module.json",
-  "download": "https://example.invalid/skyrim-quest-log.zip",
+  "download": "https://github.com/Jmwhite45/Skyrim-Quest-Log/archive/refs/tags/V0.1.0.zip",
+  "manifest": "https://github.com/Jmwhite45/Skyrim-Quest-Log/releases/latest/download/module.json",
+  "bugs": "https://github.com/Jmwhite45/Skyrim-Quest-Log/issues",
   "relationships": {
     "requires": [
       {
