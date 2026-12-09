@@ -1,29 +1,50 @@
 # Skyrim Quest Log for Foundry VTT
 
-A Skyrim-inspired quest journal for Foundry VTT, built as an independent, system-agnostic module.
+A Skyrim-style quest journal for Foundry VTT, built as an independent, system-agnostic module.
 
-## Included in this MVP
-- Parchment / Nordic-inspired quest journal UI
-- In Progress, Completed, and Failed quest sections
+## Features
+- Skyrim style quest journal UI
+- Active/Available, Completed, and Failed quest sections
 - GM quest creation and editing
-- Quest title, category, giver, location, description, objectives, rewards, and status
+- Quest title, category, giver, location, description, objectives, and status
 - GM-controlled player visibility
 - Primary quest marker
-- GM objective completion checkboxes
+- objective completion and visibility
 - Keyboard shortcut: Shift+J (configurable in Foundry Keybindings)
-- `game.skyrimQuestLog.open()` and `game.skyrimQuestLog.getQuests()` helper API
-- A sample quest to preview the interface
+- 37 Banners to create custom quest categories with
+
+## API
+- `game.skyrimQuestLog.open()` opens the quest log
+- `game.skyrimQuestLog.getQuests()` get the quests
 
 ## Install
+Manifest URL: "https://github.com/Jmwhite45/Skyrim-Quest-Log/releases/latest/download/module.json"
+
+### Manual
 1. Extract the `skyrim-quest-log` folder from the ZIP.
 2. Copy it into your Foundry `Data/modules/` directory.
 3. Restart Foundry (or reload packages).
 4. Enable **Skyrim Quest Log** in Manage Modules.
 5. Open the journal with **Shift+J**, or click the button at the bottom of the Journal directory.
 
-## Notes / limitations in this prototype
-- Designed for Foundry VTT v13 and v14 and does not require a specific game system.
-- This is a first-pass MVP, not a complete replacement for every Forien's Quest Log feature.
-- Quest data is stored in a world setting. Only the GM should create/edit quests or mark objectives complete in this version.
-- Player-facing objective completion, draggable item rewards, quest giver document links, quest branching, splash art, and importing existing Forien's Quest Log data are not implemented yet.
-- Test in a copy of your world before using it in a live campaign.
+## Future Features
+- Import/Export
+- Custom Banners
+- Rewards(maybe)
+- Quest Markers for Maps
+- And more... Suggestions welcome
+
+## GM View
+Viewing a Quest
+<img width="1090" height="664" alt="image" src="https://github.com/user-attachments/assets/1c059b5c-e7e7-4f57-a002-1620f9b11897" />
+
+Editing a quest
+<img width="1087" height="663" alt="image" src="https://github.com/user-attachments/assets/182423cf-d022-4e8a-ba3d-ef33d6e022ae" />
+
+Category Settings
+<img width="1175" height="634" alt="image" src="https://github.com/user-attachments/assets/c8da65d7-6b32-4d79-96aa-fd78eeeac997" />
+
+
+## Player View
+<img width="1082" height="657" alt="image" src="https://github.com/user-attachments/assets/031437aa-85c5-4eec-b01a-4447075ad75a" />
+
