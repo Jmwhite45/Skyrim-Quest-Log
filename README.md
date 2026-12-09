@@ -18,7 +18,7 @@ A Skyrim-style quest journal for Foundry VTT, built as an independent, system-ag
 - `game.skyrimQuestLog.getQuests()` get the quests
 
 ## Install
-Manifest URL: "https://github.com/Jmwhite45/Skyrim-Quest-Log/releases/latest/download/module.json"
+Manifest URL: `https://github.com/Jmwhite45/Skyrim-Quest-Log/releases/latest/download/module.json`
 
 ### Manual
 1. Extract the `skyrim-quest-log` folder from the ZIP.
