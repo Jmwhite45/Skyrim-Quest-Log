@@ -2,7 +2,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 import { quest, questStatuses, objective, migrateSettings } from "./models.js";
-import { registerSettings, SkyrimCategorySettings } from "./settings.js";
+import { registerSettings, registerGMSettings, SkyrimCategorySettings, questExporter, questImporter } from "./settings.js";
 import { bannerDefaults, CategoryDefaults, defaultQuests } from "./defaults.js";
 import { BANNERPATH, MODULE_ID, MODULE_VERSION } from "./models.js";
 
@@ -306,6 +306,8 @@ Hooks.once("ready", () => {
 
   //new SkyrimQuestJournal().render(true)
   //new SkyrimCategorySettings().render(true)
+  //new questExporter().render(true);
+  new questImporter().render(true);
 });
 
 Hooks.once("socketlib.ready", () => {

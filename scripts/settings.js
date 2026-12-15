@@ -4,6 +4,10 @@ import { category, banner, quest, objective } from "./models.js";
 import { BANNERPATH, MODULE_ID } from "./models.js";
 import { SkyrimQuestJournal } from "./skyrim-quest-log.js";
 
+export async function registerGMSettings() {
+}
+
+
 export async function registerSettings() {
   game.settings.register(MODULE_ID, "quests", {
     name: "Quest Data",
@@ -12,6 +16,7 @@ export async function registerSettings() {
     type: Array,
     default: [],
   });
+
 
   game.keybindings.register(MODULE_ID, "openJournal", {
     name: "Open Skyrim Quest Journal",
@@ -40,6 +45,27 @@ export async function registerSettings() {
     config: true,
     type: SkyrimCategorySettings,
     default: false,
+    restricted: true,
+  });
+
+  game.settings.registerMenu(MODULE_ID, "export", {
+    name: "Export Data",
+    label: "Export Data",
+    scope: "world",
+    config: true,
+    type: questExporter,
+    default: "",
+    restricted: true,
+  });
+
+  game.settings.registerMenu(MODULE_ID, "import", {
+    name: "Import Data",
+    label: "Import Data",
+    scope: "world",
+    config: true,
+    type: questImporter,
+    default: "",
+    restricted: true,
   });
 
   game.settings.register(MODULE_ID, "Banners", {
@@ -274,6 +300,89 @@ export class SkyrimCategorySettings extends HandlebarsApplicationMixin(Applicati
         }     
       });
     });
+  }
+}
+
+export class questExporter extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "skyrim-quest-export",
+    title: "Export Data",
+    position: { width: 200, height: 200 },
+    window: {
+      icon: "fas fa-file-export",
+      title: "Export Data",
+      resizeable: false,
+    },
+    actions: {
+      exportQuests: questExporter.export,
+    },
+  };
+
+  static PARTS = {
+    main: {
+      template: "modules/skyrim-quest-log/html/ExportOptions.hbs",
+    },
+  };
+
+  static export(event, target) {
+    var quests = game.settings.get(MODULE_ID, "quests") || [];
+    //var categories = game.settings.get(MODULE_ID, "questCats") || [];
+    //var banners = game.settings.get(MODULE_ID, "Banners") || [];
+
+    console.log(quests);
+
+    foundry.utils.saveDataToFile(JSON.stringify(quests), "text/json", "skyrim-quests.json");
+  }
+}
+
+export class questImporter extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "skyrim-quest-import",
+    title: "Import Data",
+    position: { width: 200, height: 200 },
+    window: {
+      icon: "fas fa-file-import",
+      title: "Import Data",
+      resizeable: false,
+    },
+    actions: {
+      importQuestsJson: questImporter.import,
+    },
+  };
+
+  static PARTS = {
+    main: {
+      template: "modules/skyrim-quest-log/html/Importer.hbs",
+    },
+  };
+
+  static async import(event, target) {
+    let file = this.element.querySelector('input[name="questFile"]').files[0];
+    let ext = file.name.split('.').pop().toLowerCase();
+
+    console.log(file, ext)
+
+    switch(ext) {
+      case "json":
+        await questImporter.importJson(file);
+        break;
+      default:
+        ui.notifications.error("Invalid file type. Please select a JSON file.");
+        break;
+    }
+
+    this.close();
+  }
+
+  static async importJson(file){
+    const content = await foundry.utils.readTextFromFile(file);
+
+    let importedQuests = JSON.parse(content);
+
+    importedQuests = importedQuests.map(q => new quest(q));
+    game.settings.set(MODULE_ID, "quests", importedQuests);
+
+    // include quest/data visualizer to verify
   }
 }
 

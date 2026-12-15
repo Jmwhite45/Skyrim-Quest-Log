@@ -12,6 +12,7 @@ A Skyrim-style quest journal for Foundry VTT, built as an independent, system-ag
 - objective completion and visibility
 - Keyboard shortcut: Shift+J (configurable in Foundry Keybindings)
 - 37 Banners to create custom quest categories with
+- import and export via json
 
 ## API
 - `game.skyrimQuestLog.open()` opens the quest log
@@ -28,7 +29,7 @@ Manifest URL: `https://github.com/Jmwhite45/Skyrim-Quest-Log/releases/latest/dow
 5. Open the journal with **Shift+J**, or click the button at the bottom of the Journal directory.
 
 ## Future Features
-- Import/Export
+- CSV export
 - Custom Banners
 - Rewards(maybe)
 - Quest Markers for Maps
