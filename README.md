@@ -13,6 +13,7 @@ A Skyrim-style quest journal for Foundry VTT, built as an independent, system-ag
 - Keyboard shortcut: Shift+J (configurable in Foundry Keybindings)
 - 37 Banners to create custom quest categories with
 - import and export Quests via json
+- Permission settings to allow for other player to modify quests
 
 ## API
 - `game.skyrimQuestLog.open()` opens the quest log

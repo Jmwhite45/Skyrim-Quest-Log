@@ -4,10 +4,6 @@ import { category, banner, quest, objective } from "./models.js";
 import { BANNERPATH, MODULE_ID } from "./models.js";
 import { SkyrimQuestJournal } from "./skyrim-quest-log.js";
 
-export async function registerGMSettings() {
-}
-
-
 export async function registerSettings() {
   game.settings.register(MODULE_ID, "quests", {
     name: "Quest Data",
@@ -66,6 +62,81 @@ export async function registerSettings() {
     type: questImporter,
     default: "",
     restricted: true,
+  });
+
+  game.settings.register(MODULE_ID, "permNewQuests", {
+    name: "Permissions: New Quests",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 4,
+    restricted: true,
+    choices: {
+      1: "Player",
+      2: "Trusted Player",
+      3: "Assistant GM",
+      4: "Game Master"
+    },
+  });
+
+  game.settings.register(MODULE_ID, "permEditQuests", {
+    name: "Permissions: Edit Quests",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 4,
+    restricted: true,
+    choices: {
+      1: "Player",
+      2: "Trusted Player",
+      3: "Assistant GM",
+      4: "Game Master"
+    },
+  });
+
+  game.settings.register(MODULE_ID, "permCompleteObj", {
+    name: "Permissions: complete Objectives",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 4,
+    restricted: true,
+    choices: {
+      1: "Player",
+      2: "Trusted Player",
+      3: "Assistant GM",
+      4: "Game Master"
+    },
+  });
+
+  game.settings.register(MODULE_ID, "permViewHiddenQuests", {
+    name: "Permissions: View Hidden Quests",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 4,
+    restricted: true,
+    choices: {
+      1: "Player",
+      2: "Trusted Player",
+      3: "Assistant GM",
+      4: "Game Master"
+    },
+  });
+
+  game.settings.register(MODULE_ID, "permViewHiddenObj", {
+    name: "Permissions: View Hidden Objectives",
+    scope: "world",
+    config: true,
+    type: Number,
+    default: 4,
+    restricted: true,
+    choices: {
+      1: "Player",
+      2: "Trusted Player",
+      3: "Assistant GM",
+      4: "Game Master"
+    },
   });
 
   game.settings.register(MODULE_ID, "Banners", {

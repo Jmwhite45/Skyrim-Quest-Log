@@ -2,7 +2,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 import { quest, questStatuses, objective, migrateSettings } from "./models.js";
-import { registerSettings, registerGMSettings, SkyrimCategorySettings, questExporter, questImporter } from "./settings.js";
+import { registerSettings, SkyrimCategorySettings, questExporter, questImporter } from "./settings.js";
 import { bannerDefaults, CategoryDefaults, defaultQuests } from "./defaults.js";
 import { BANNERPATH, MODULE_ID, MODULE_VERSION } from "./models.js";
 
@@ -23,13 +23,13 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
           icon: "fa-regular fa-square-plus",
           label: "New",
           action: "addQuest",
-          visible: () => game.user.isGM
+          visible: () => game.user.role >= game.settings.get(MODULE_ID, "permNewQuests")
         },
         {
           icon: "fas fa-pencil",
           label: "Edit",
           action: "editQuest",
-          visible: () => game.user.isGM
+          visible: () => game.user.role >= game.settings.get(MODULE_ID, "permEditQuests")
         }
       ]
     },
@@ -62,7 +62,15 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
   async _prepareContext(){
     var quests = await this.getQuests();
 
-    var questList = quests.map(q => ({id: q.id, title: q.title, isActive: q.status=="active", status: q.status, visible: q.visible, isDisplayed: this.isGM || q.visible, primary: q.primary}));
+    var questList = quests.map(q => ({
+      id: q.id,
+      title: q.title,
+      isActive: q.status=="active",
+      status: q.status, 
+      visible: q.visible, 
+      isDisplayed: game.user.role>=game.settings.get(MODULE_ID, "permViewHiddenQuests") || q.visible, 
+      primary: q.primary}
+    ));
     
     var primaryQuests = questList.filter(q => q.primary);
     var completedQuests = questList.filter(q => q.status === "completed");
@@ -70,6 +78,8 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
     var questList = questList.filter(q => q.status !== "completed" && q.status !== "failed" && !q.primary);
 
     var selectedQuest = await quests.find(q => q.id === this.selectedQuest) ?? await quests.find(q => q.id === quests[0].id) ;
+
+    selectedQuest.objectives.forEach(o => o.asdf =="test")
 
     var questCategories = game.settings.get(MODULE_ID, "questCats") ?? [];
     var CategoryData = {}
@@ -85,14 +95,17 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
       right: selectedQuest?.category ? questCategories.find(cat => cat.name === selectedQuest.category)?.bannerRight : "modules/skyrim-quest-log/Assets/Quest Icons/MainQuest_right.webp"
     }
 
-    var isGM = game.user?.isGM ?? false;
+    var objVis = game.user.role>=game.settings.get(MODULE_ID, "permViewHiddenObj");
+    var questVis = game.user.role>=game.settings.get(MODULE_ID, "permViewHiddenQuests");
+
 
     var context = {
       temp: "QUEST LOG", 
       quests: questList, 
       primaryQuests: primaryQuests, 
       selected: selectedQuest, 
-      isGM: game.user?.isGM ?? false, 
+      objVis: objVis,
+      questVis: questVis,
       Banner: Banner, 
       completedQuests: completedQuests, 
       failedQuests: failedQuests,
@@ -100,15 +113,15 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
       categories: CategoryData,
       questStatuses: statusData,
     }
-
-    console.log("[Skyrim | DEBUG] Context: ", context)
+    
+    console.log("[DEBUG] selectedQuest:", context)
 
     return context
   }
 
   static selectQuest(event, target) {
     if(this.edit){
-      this.saveQuest(event, target, false);
+      this.saveQuest(event, target, false, "permEditQuests");
     }
     this.selectedQuest = target.dataset.id;
     this.render()
@@ -118,13 +131,13 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
     var newQuest = new quest();
     const quests = await this.getQuests();
     quests.push(newQuest);
-    await this.saveQuests(quests);
+    await this.saveQuests(quests,"permEditQuests");
     this.edit = true;
     this.selectedQuest = newQuest.id
     this.render();
   }
 
-  static async saveQuest(event, target, render = true, newThis = this) {
+  static async saveQuest(event, target, render = true, newThis = this, permSetting = "permEditQuests") {
     const form = newThis.element.querySelector("#skyrim-edit")
 
     var questData = {
@@ -152,14 +165,17 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
     const quest = quests.find(q => q.id === questData.id);
     if (quest) {
       Object.assign(quest, questData);
-      await newThis.saveQuests(quests);
+      await newThis.saveQuests(quests,permSetting).then((ret) => {
+        if(render) {
+          newThis.edit = false;
+        }
 
-      if(render) 
-      {
-        newThis.edit = false;
-      }
-      //newThis.render();
-      socket.executeForEveryone("rerenderQuestJournal");
+        console.log("Saved quest", ret)
+
+        //newThis.render();
+        socket.executeForEveryone("rerenderQuestJournal");
+    });
+
     }
   }
 
@@ -177,7 +193,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
       const confirmed = await Dialog.confirm({ title: "Delete Quest", content: "<p>Delete this quest permanently?</p>" });
       if (!confirmed) return;
       const updatedQuests = quests.filter(q => q.id !== questId);
-      await this.saveQuests(updatedQuests);
+      await this.saveQuests(updatedQuests, "permEditQuests");
       this.selectedQuest = updatedQuests[index-1]?.id;
       this.edit = false
       this.render();
@@ -185,24 +201,24 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
   }
 
   static async toggleObjectiveCompletion(event, target) {
-    if (!this.isGM) return;
+    if (game.user.role<game.settings.get(MODULE_ID, "permCompleteObj")) return;
     const objectiveId = target.dataset.objid;
     const element = this.element.querySelector(`[data-action="toggleObjectiveCompletion"][data-objid="${objectiveId}"][data-value]`);
     //console.log("Toggling objective completion:", objectiveId, `[data-action="toggleObjectiveCompletion"][data-objid="${objectiveId}"]`, this.element);
     var value = element.dataset.value === "true"
     element.dataset.value = (!value).toString();
 
-    await SkyrimQuestJournal.saveQuest(event,target,false,this);
+    await SkyrimQuestJournal.saveQuest(event,target,false,this, "permCompleteObj");
   }
 
   static async toggleObjectiveVisibility(event, target) {
-    if (!this.isGM) return;
+    if (game.user.role<game.settings.get(MODULE_ID, "permEditQuests")) return;
     const objectiveId = target.dataset.objid;
     const element = this.element.querySelector(`[data-action="toggleObjectiveVisibility"][data-objid="${objectiveId}"]`);
     var value = element.dataset.value === "true"
     element.dataset.value = (!value).toString();
 
-    await SkyrimQuestJournal.saveQuest(event,target,false,this);  
+    await SkyrimQuestJournal.saveQuest(event,target,false,this, "permEditQuests");  
   }
 
   static async deleteObjective(event, target) {
@@ -217,7 +233,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
     var value = this.element.querySelector("#skyrim-edit-visibility").dataset.value === "true"
     this.element.querySelector("#skyrim-edit-visibility").dataset.value = (!value).toString()
 
-    await SkyrimQuestJournal.saveQuest(event,target,false,this);
+    await SkyrimQuestJournal.saveQuest(event,target,false,this, "permEditQuests");
   }
 
   static async togglePrimary(event, target) {
@@ -241,8 +257,17 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
     return foundry.utils.deepClone(game.settings.get(MODULE_ID, "quests") ?? []);
   }
 
-  async saveQuests(quests) {
-    await game.settings.set(MODULE_ID, "quests", quests);
+  async saveQuests(quests, permSetting) {
+    let ret = ""
+    if(game.user.isGM)
+    {
+      await game.settings.set(MODULE_ID, "quests", quests);
+    }
+    else
+    {
+      ret = await socket.executeAsGM("updateQuests", quests, game.user.id, permSetting)
+    }
+    return ret;
   }
  
   static async closeQuest(event, target) {
@@ -262,7 +287,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
         if (!this.isGM) return;
         if (event.currentTarget.tagName != "LI") return; 
 
-        SkyrimQuestJournal.saveQuest(event, "target", false, this);
+        SkyrimQuestJournal.saveQuest(event, "target", false, this, "permEditQuests");
       });
     });
   }
@@ -304,10 +329,10 @@ Hooks.once("ready", () => {
     root.find(".directory-footer").first().append(button);
   });
 
-  //new SkyrimQuestJournal().render(true)
+  new SkyrimQuestJournal().render(true)
   //new SkyrimCategorySettings().render(true)
   //new questExporter().render(true);
-  new questImporter().render(true);
+  //new questImporter().render(true);
 });
 
 Hooks.once("socketlib.ready", () => {
@@ -315,4 +340,16 @@ Hooks.once("socketlib.ready", () => {
   socket.register("rerenderQuestJournal", () => {
     foundry.applications.instances.get("skyrim-quest-journal")?.render()
   });
+
+  socket.register("updateQuests", async (quests, userId, PermSetting) => {
+    let user = game.users.get(userId)
+    if (!user) return;
+
+    if(user.role>=game.settings.get(MODULE_ID, PermSetting))
+    {
+      await game.settings.set(MODULE_ID, "quests", quests);
+    }
+    else console.log("no permission", user, user.role, game.settings.get(MODULE_ID, PermSetting))
+    return user.id
+  }); 
 });

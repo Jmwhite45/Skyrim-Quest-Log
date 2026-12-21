@@ -71,7 +71,7 @@
       </h3>
       <ul class="skyrim-objectives">
         {{#each selected.objectives}}
-          {{#if (or this.visible ../isGM)}}
+          {{#if (or this.visible ../objVis)}}
             <li class="{{#if this.completed}}done{{/if}}">
               <input type="image" src="{{#if this.completed}}modules/skyrim-quest-log/Assets/Objective Complete.png{{else}}modules/skyrim-quest-log/Assets/Objective.png{{/if}}" data-objid="{{this.id}}" data-action="toggleObjectiveCompletion" style="height:27px">
               <span {{#unless this.visible}}class="skyrim-hidden"{{/unless}}> {{this.text}}
@@ -118,7 +118,7 @@
           </thead>
           <tbody style="overflow-y: auto; max-height: 210px; height: 210px; display: block;">
           {{#each selected.objectives}}
-          {{> skyrim-edit-objective-tblRow}}
+          {{> skyrim-edit-objective-tblRow objVis=../objVis}}
           {{/each}}
           {{#unless selected.objectives}}<tr class="skyrim-muted"><td colspan="2">No objectives recorded.</td></tr>{{/unless}}
         </tbody>  
