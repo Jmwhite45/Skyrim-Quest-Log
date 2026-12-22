@@ -1,6 +1,6 @@
 export const BANNERPATH = "modules/skyrim-quest-log/Assets/Banners/";
 export const MODULE_ID = "skyrim-quest-log";
-export const MODULE_VERSION = "0.1.1";
+export const MODULE_VERSION = "0.2.0";
 
 
 export class quest{

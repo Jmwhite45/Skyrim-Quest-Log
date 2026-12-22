@@ -2,7 +2,7 @@
   "id": "skyrim-quest-log",
   "title": "Skyrim Quest Log",
   "description": "<p>A Skyrim style quest journal and objective tracker for Foundry Virtual Tabletop.</p>",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "socket": true,
   "authors": [
     {
@@ -25,7 +25,7 @@
     }
   ],
   "url": "https://github.com/Jmwhite45/Skyrim-Quest-Log",
-  "download": "https://github.com/Jmwhite45/Skyrim-Quest-Log/archive/refs/tags/V0.1.0.zip",
+  "download": "https://github.com/Jmwhite45/Skyrim-Quest-Log/archive/refs/tags/V0.2.0.zip",
   "manifest": "https://github.com/Jmwhite45/Skyrim-Quest-Log/releases/latest/download/module.json",
   "bugs": "https://github.com/Jmwhite45/Skyrim-Quest-Log/issues",
   "relationships": {
