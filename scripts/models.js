@@ -1,6 +1,6 @@
 export const BANNERPATH = "modules/skyrim-quest-log/Assets/Banners/";
 export const MODULE_ID = "skyrim-quest-log";
-export const MODULE_VERSION = "0.1.0";
+export const MODULE_VERSION = "0.1.1";
 
 
 export class quest{
@@ -16,6 +16,7 @@ export class quest{
         this.primary = data.primary ?? false;
         this.rewards = data.rewards ?? ""; // TODO Maybe
         this.objectives = data.objectives ?? []; 
+        this.dataType = "skyrim-quest"
     }
 }
 
@@ -26,6 +27,7 @@ export class objective{
         this.visible = data.visible ?? true; // TODO
         this.location = data.location ?? ""; // TODO
         this.completed = data.completed ?? false;
+        this.dataType = "skyrim-objective"
     }
 
     get display() {
@@ -39,6 +41,7 @@ export class banner{
         this.name = data.name ?? "New Banner";
         this.left = data.left ?? "";
         this.right = data.right ?? "";
+        this.dataType = "skyrim-banner"
     }
 }
 export const questStatuses = ["available", "active", "completed", "failed"];
@@ -50,6 +53,7 @@ export class category{
         this.bannerLeft = data.bannerLeft ?? BANNERPATH + "MainQuest_left.webp";
         this.bannerRight = data.bannerRight ?? BANNERPATH + "MainQuest_right.webp";
         this.linkBanners = data.linkBanners ?? true;
+        this.dataType = "skyrim-category"
     }
 }
 

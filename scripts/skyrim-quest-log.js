@@ -114,7 +114,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
       questStatuses: statusData,
     }
     
-    console.log("[DEBUG] selectedQuest:", context)
+    //console.log("[DEBUG] selectedQuest:", context)
 
     return context
   }
@@ -159,7 +159,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
       }))).filter(x => x.text !== "")
     }
 
-    console.log("[Skyrim | DEBUG] Quest Data: ", questData, form.querySelector("#skyrim-edit-visibility").dataset.value);
+    //console.log("[Skyrim | DEBUG] Quest Data: ", questData, form.querySelector("#skyrim-edit-visibility").dataset.value);
 
     const quests = await newThis.getQuests();
     const quest = quests.find(q => q.id === questData.id);
@@ -170,7 +170,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
           newThis.edit = false;
         }
 
-        console.log("Saved quest", ret)
+        //console.log("Saved quest", ret)
 
         //newThis.render();
         socket.executeForEveryone("rerenderQuestJournal");
@@ -244,7 +244,7 @@ export class SkyrimQuestJournal extends HandlebarsApplicationMixin(ApplicationV2
   }
 
   static async addObjective(event, target) {
-    console.log(this, this.element, event,target)
+    //console.log(this, this.element, event,target)
 
     const tbody = this.element.querySelector(".skyrim-objectives tbody");
     const newRow = document.createElement("tr");
@@ -311,6 +311,7 @@ Hooks.once("ready", () => {
     }
     else if (modVersion != MODULE_VERSION) {
       migrateSettings();
+      ui.notifications.info("Skyrim Quest Log: Data migrated");
       game.settings.set(MODULE_ID, "version", MODULE_VERSION);
     }
   }
@@ -321,7 +322,7 @@ Hooks.once("ready", () => {
   };
   Hooks.on("activateJournalDirectory", (JournalDirectory) => {
     var html = JournalDirectory.element;
-    console.log("TESTING | renderJournalDirectory hook called");
+    //console.log("TESTING | renderJournalDirectory hook called");
     const root = html instanceof jQuery ? html : $(html);``
     if (root.find(".skyrim-quest-open").length) return;
     const button = $(`<button type="button" class="skyrim-quest-open"><i class="fas fa-book-open"></i> Quest Journal</button>`);
@@ -329,7 +330,7 @@ Hooks.once("ready", () => {
     root.find(".directory-footer").first().append(button);
   });
 
-  new SkyrimQuestJournal().render(true)
+  //new SkyrimQuestJournal().render(true)
   //new SkyrimCategorySettings().render(true)
   //new questExporter().render(true);
   //new questImporter().render(true);

@@ -264,7 +264,7 @@ export class SkyrimCategorySettings extends HandlebarsApplicationMixin(Applicati
 
   static addCategory(event, target) {
     var categories = game.settings.get(MODULE_ID, "questCats") || [];
-    console.log("DEBUG1: ", categories.length);
+    //console.log("DEBUG1: ", categories.length);
 
     var newCategory = new category({
       name: "New Category",
@@ -275,10 +275,10 @@ export class SkyrimCategorySettings extends HandlebarsApplicationMixin(Applicati
     });
     categories.push(newCategory);
     game.settings.set(MODULE_ID, "questCats", categories);
-    console.log("DEBUG1: ", categories.length, categories);
+    //console.log("DEBUG1: ", categories.length, categories);
 
     this.save(event, target);
-    console.log("DEBUG1: ", categories.length);
+    //console.log("DEBUG1: ", categories.length);
   }
 
   static saveCategories(event, target) {
@@ -378,7 +378,7 @@ export class questExporter extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "skyrim-quest-export",
     title: "Export Data",
-    position: { width: 200, height: 200 },
+    position: { width: 400, height: 300 },
     window: {
       icon: "fas fa-file-export",
       title: "Export Data",
@@ -396,13 +396,17 @@ export class questExporter extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   static export(event, target) {
-    var quests = game.settings.get(MODULE_ID, "quests") || [];
-    //var categories = game.settings.get(MODULE_ID, "questCats") || [];
-    //var banners = game.settings.get(MODULE_ID, "Banners") || [];
+    let exportQuests = this.element.querySelector('input[name="ExportQuests"]').checked; 
+    let exportCats = this.element.querySelector('input[name="ExportCategories"]').checked; 
 
-    console.log(quests);
-
-    foundry.utils.saveDataToFile(JSON.stringify(quests), "text/json", "skyrim-quests.json");
+    if(exportQuests){
+      var quests = game.settings.get(MODULE_ID, "quests") || [];
+      foundry.utils.saveDataToFile(JSON.stringify(quests), "text/json", "skyrim-quests.json");
+    }
+    if(exportCats){
+      var cats = game.settings.get(MODULE_ID, "questCats") || [];
+      foundry.utils.saveDataToFile(JSON.stringify(cats), "text/json", "skyrim-cats.json");
+    }
   }
 }
 
@@ -431,7 +435,7 @@ export class questImporter extends HandlebarsApplicationMixin(ApplicationV2) {
     let file = this.element.querySelector('input[name="questFile"]').files[0];
     let ext = file.name.split('.').pop().toLowerCase();
 
-    console.log(file, ext)
+    //console.log(file, ext)
 
     switch(ext) {
       case "json":
@@ -447,11 +451,23 @@ export class questImporter extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async importJson(file){
     const content = await foundry.utils.readTextFromFile(file);
+    const importers = {
+      "skyrim-quest": {funct: quest, setting: "quests"},
+      "skyrim-category": {funct: category, setting: "questCats"},
+      "": null
+    }
 
-    let importedQuests = JSON.parse(content);
+    let importedJson = JSON.parse(content);
+    let importer = importers[importedJson[0]?.dataType || ""];
 
-    importedQuests = importedQuests.map(q => new quest(q));
-    game.settings.set(MODULE_ID, "quests", importedQuests);
+    if(!importer) {
+      ui.notifications.error("Invalid data type");
+      return;
+    }
+
+    let importedData = importedJson.map(i => new importer.funct(i));
+    game.settings.set(MODULE_ID, importer.setting, importedData);
+
 
     // include quest/data visualizer to verify
   }

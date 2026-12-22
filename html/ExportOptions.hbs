@@ -1,9 +1,27 @@
 <div>
-    <h4>Export options</h4>
-    <input type="checkbox" id="failedQuests" name="failedQuests" value="Failed" checked>
-    <label for="failedQuests">Failed Quests</label><br>
-    <input type="checkbox" id="completedQuests" name="completedQuests" value="Completed" checked>
-    <label for="completedQuests">Completed Quests</label><br><br>
-    
-    <button type="button" data-action="exportQuests" ><i class="fa-regular fa-down-from-line"></i> Export Quests</button>
+    <table>
+        <thead>
+            <tr>
+                <td>Export Quests</td>
+                <td>Export Categories</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="vertical-align:top">
+                    <input type="checkbox" name="ExportQuests" checked onchange='let c = document.getElementsByName("Quests")[0].checked;document.getElementsByName("failedQuests")[0].disabled = !c;document.getElementsByName("completedQuests")[0].disabled = !c;'>
+                    <label for="failedQuests">Export Quests</label><br>
+                    <input type="checkbox" name="failedQuests" class="skyrim-SubCheckBox" checked>
+                    <label for="failedQuests">Failed Quests</label><br>
+                   <input type="checkbox" name="completedQuests" class="skyrim-SubCheckBox" checked>
+                    <label for="completedQuests">Completed Quests</label><br>
+                </td>
+                <td style="vertical-align:top">
+                    <input type="checkbox" name="ExportCategories" checked>
+                    <label for="ExportCategories">Export Categories</label>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <button type="button" data-action="exportQuests" ><i class="fa-regular fa-down-from-line"></i> Export</button>
 </div>
